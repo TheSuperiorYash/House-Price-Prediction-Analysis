@@ -1,0 +1,230 @@
+---
+title: "House Price Analysis - Delhi, Mumbai, Bangalore"
+output:
+  html_document:
+    df_print: paged
+date: "03/11/2026"
+---
+
+## Loading Libraries
+
+```{r}
+dir.create("figure", showWarnings = FALSE)
+knitr::opts_chunk$set(fig.path = "figure/")
+
+pkgs <- c("e1071", "rpart", "class", "arules")
+missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs)) {
+  stop("Install these packages before knitting: ", paste(missing_pkgs, collapse = ", "))
+}
+library(e1071)
+library(rpart)
+library(class)
+library(arules)
+```
+
+## Loading the Datasets
+
+```{r}
+houses_raw <- read.csv("data/raw/All_Cities.csv", stringsAsFactors = FALSE)
+data.frame(
+  City = names(table(houses_raw$city)),
+  Rows = as.integer(table(houses_raw$city)),
+  Columns = ncol(houses_raw)
+)
+```
+
+## Combining the City Data
+
+```{r}
+to_num <- function(x) {
+  if (is.numeric(x)) return(x)
+  suppressWarnings(as.numeric(gsub("[^0-9.]", "", as.character(x))))
+}
+
+parse_area <- function(x) {
+  vapply(as.character(x), function(value) {
+    value <- gsub("[^0-9.-]", "", value)
+    parts <- suppressWarnings(as.numeric(strsplit(value, "-")[[1]]))
+    parts <- parts[!is.na(parts)]
+    if (!length(parts)) NA_real_ else mean(parts)
+  }, numeric(1))
+}
+
+parse_first_number <- function(x) {
+  suppressWarnings(as.numeric(sub("^\\s*([0-9]+).*$", "\\1", as.character(x))))
+}
+
+houses <- houses_raw
+dim(houses)
+```
+
+## Cleaning and Preparing the Data
+
+```{r}
+LAKH <- 1e5
+houses$price <- to_num(houses$price)
+houses$area_sqft <- parse_area(houses$area_sqft)
+houses$bedrooms <- parse_first_number(houses$bedrooms)
+houses$bathrooms <- to_num(houses$bathrooms)
+houses$price_lakh <- houses$price
+
+for (city_name in unique(houses$city)) {
+  city_rows <- houses$city == city_name
+  if (median(houses$price[city_rows], na.rm = TRUE) > LAKH) {
+    houses$price_lakh[city_rows] <- houses$price[city_rows] / LAKH
+  }
+}
+
+houses <- houses[complete.cases(houses[, c("price_lakh", "area_sqft", "bedrooms")]), ]
+overall_median <- median(houses$bathrooms, na.rm = TRUE)
+for (city_name in unique(houses$city)) {
+  city_rows <- houses$city == city_name
+  city_median <- median(houses$bathrooms[city_rows], na.rm = TRUE)
+  if (is.na(city_median)) city_median <- overall_median
+  houses$bathrooms[city_rows & is.na(houses$bathrooms)] <- city_median
+}
+
+houses <- subset(houses, price_lakh > 0 & area_sqft >= 200 & area_sqft <= 10000 &
+                   bedrooms >= 1 & bedrooms <= 10 & bathrooms >= 1 & bathrooms <= 10)
+houses$city_f <- factor(houses$city)
+houses$price_band <- cut(houses$price_lakh,
+                         quantile(houses$price_lakh, c(0, 1/3, 2/3, 1)),
+                         labels = c("Low", "Medium", "High"), include.lowest = TRUE)
+houses$area_band <- cut(houses$area_sqft,
+                        quantile(houses$area_sqft, c(0, 1/3, 2/3, 1)),
+                        labels = c("Small", "Mid", "Large"), include.lowest = TRUE)
+houses$bed_group <- cut(houses$bedrooms, c(0, 1, 2, 3, Inf),
+                        labels = c("1BHK", "2BHK", "3BHK", "4+BHK"))
+
+data.frame(City = names(table(houses$city)), Listings = as.integer(table(houses$city)))
+```
+
+## Descriptive Statistics
+
+```{r}
+summary(houses$price_lakh)
+tapply(houses$price_lakh, houses$city, summary)
+```
+
+## Price Distribution and City Comparison
+
+```{r}
+hist(houses$price_lakh, breaks = 50, col = "steelblue",
+     main = "Distribution of House Prices", xlab = "Price (lakh)")
+boxplot(price_lakh ~ city, data = houses, col = c("tomato", "gold", "skyblue"),
+        main = "House Prices by City", xlab = "City", ylab = "Price (lakh)")
+plot(houses$area_sqft, houses$price_lakh, pch = 20,
+     xlab = "Area (sq ft)", ylab = "Price (lakh)", main = "Area vs Price")
+abline(lm(price_lakh ~ area_sqft, data = houses), col = "red", lwd = 2)
+```
+
+## Correlation and City Association
+
+```{r}
+num_cols <- c("area_sqft", "bedrooms", "bathrooms", "price_lakh")
+round(cor(houses[, num_cols]), 3)
+price_city_table <- table(houses$price_band, houses$city)
+price_city_table
+chisq.test(price_city_table)
+```
+
+## Model Training and Evaluation
+
+```{r}
+rmse <- function(actual, predicted) sqrt(mean((actual - predicted)^2, na.rm = TRUE))
+mae <- function(actual, predicted) mean(abs(actual - predicted), na.rm = TRUE)
+r_squared <- function(actual, predicted) {
+  1 - sum((actual - predicted)^2) / sum((actual - mean(actual))^2)
+}
+accuracy <- function(actual, predicted) mean(actual == predicted)
+
+set.seed(42)
+train_rows <- sample(seq_len(nrow(houses)), floor(0.8 * nrow(houses)))
+train <- houses[train_rows, ]
+test <- houses[-train_rows, ]
+
+lm_model <- lm(price_lakh ~ area_sqft + bedrooms + bathrooms + city_f, data = train)
+lm_pred <- predict(lm_model, newdata = test)
+tree_reg <- rpart(price_lakh ~ area_sqft + bedrooms + bathrooms + city_f,
+                  data = train, method = "anova")
+tree_pred <- predict(tree_reg, newdata = test)
+
+X <- model.matrix(~ area_sqft + bedrooms + bathrooms + city_f - 1, data = houses)
+X_train <- scale(X[train_rows, ])
+X_test <- scale(X[-train_rows, ], center = attr(X_train, "scaled:center"),
+                scale = attr(X_train, "scaled:scale"))
+k_values <- seq(1, 25, by = 2)
+k_accuracy <- vapply(k_values, function(k) {
+  pred <- knn(X_train, X_test, cl = train$price_band, k = k)
+  accuracy(test$price_band, pred)
+}, numeric(1))
+best_k <- k_values[which.max(k_accuracy)]
+knn_pred <- knn(X_train, X_test, cl = train$price_band, k = best_k)
+
+reg_train <- train[complete.cases(train[, c("price_lakh", "area_sqft", "bedrooms", "bathrooms", "city_f")]), ]
+cls_train <- train[complete.cases(train[, c("price_band", "area_sqft", "bedrooms", "bathrooms", "city_f")]), ]
+reg_test_rows <- which(complete.cases(test[, c("price_lakh", "area_sqft", "bedrooms", "bathrooms", "city_f")]))
+cls_test_rows <- which(complete.cases(test[, c("price_band", "area_sqft", "bedrooms", "bathrooms", "city_f")]))
+
+svm_reg <- svm(price_lakh ~ area_sqft + bedrooms + bathrooms + city_f,
+               data = reg_train, kernel = "radial", type = "eps-regression")
+svm_reg_pred <- predict(svm_reg, newdata = test[reg_test_rows, , drop = FALSE],
+                        na.action = na.pass)
+svm_cls <- svm(price_band ~ area_sqft + bedrooms + bathrooms + city_f,
+               data = cls_train, kernel = "radial", type = "C-classification")
+svm_cls_pred <- predict(svm_cls, newdata = test[cls_test_rows, , drop = FALSE],
+                        na.action = na.pass)
+
+data.frame(
+  Model = c("Linear Regression", "Decision Tree", "SVM"),
+  RMSE = c(rmse(test$price_lakh, lm_pred), rmse(test$price_lakh, tree_pred),
+           rmse(test$price_lakh[reg_test_rows], svm_reg_pred)),
+  MAE = c(mae(test$price_lakh, lm_pred), mae(test$price_lakh, tree_pred),
+          mae(test$price_lakh[reg_test_rows], svm_reg_pred)),
+  R2 = c(r_squared(test$price_lakh, lm_pred), r_squared(test$price_lakh, tree_pred),
+         r_squared(test$price_lakh[reg_test_rows], svm_reg_pred))
+)
+```
+
+## Classification
+
+```{r}
+tree_cls <- rpart(price_band ~ area_sqft + bedrooms + bathrooms + city_f,
+                  data = train, method = "class")
+tree_cls_pred <- predict(tree_cls, newdata = test, type = "class")
+table(Actual = test$price_band, Predicted = tree_cls_pred)
+accuracy(test$price_band, tree_cls_pred)
+table(Actual = test$price_band, Predicted = knn_pred)
+accuracy(test$price_band, knn_pred)
+table(Actual = test$price_band[cls_test_rows], Predicted = svm_cls_pred)
+accuracy(test$price_band[cls_test_rows], svm_cls_pred)
+```
+
+## Clustering and Principal Component Analysis
+
+```{r}
+scaled_data <- scale(houses[, num_cols])
+set.seed(42)
+clusters <- kmeans(scaled_data, centers = 3, nstart = 25)
+table(clusters$cluster)
+set.seed(42)
+hier_rows <- sample(seq_len(nrow(scaled_data)), min(500, nrow(scaled_data)))
+hierarchical <- hclust(dist(scaled_data[hier_rows, ]), method = "ward.D2")
+plot(hierarchical, labels = FALSE, main = "Hierarchical Clustering", xlab = "", sub = "")
+rect.hclust(hierarchical, k = 3, border = 2:4)
+
+transactions <- as(data.frame(city = houses$city_f,
+                              price_band = houses$price_band,
+                              area_band = houses$area_band,
+                              bedrooms = houses$bed_group), "transactions")
+itemsets <- apriori(transactions, parameter = list(supp = 0.05, target = "frequent itemsets"))
+inspect(head(sort(itemsets, by = "support"), 10))
+rules <- apriori(transactions, parameter = list(supp = 0.05, conf = 0.6))
+if (length(rules)) inspect(head(sort(rules, by = "lift"), 10))
+
+pca <- prcomp(houses[, num_cols], scale. = TRUE)
+summary(pca)
+plot(pca$x[, 1], pca$x[, 2], pch = 20,
+     xlab = "PC1", ylab = "PC2", main = "PCA of House Listings")
+```

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Price Predictor</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f3f5f9;margin:0;display:flex;justify-content:center;padding:32px 16px}
+  .card{background:#fff;max-width:420px;width:100%;padding:28px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  h1{font-size:22px;margin:0 0 4px} p.sub{margin:0 0 20px;color:#667;font-size:14px}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#334}
+  input,select{width:100%;padding:10px;border:1px solid #ccd;border-radius:8px;font-size:15px;box-sizing:border-box}
+  button{margin-top:20px;width:100%;padding:12px;border:0;border-radius:8px;background:#2f5bea;color:#fff;font-size:16px;cursor:pointer}
+  button:hover{background:#2548c4}
+  #out{margin-top:20px;padding:16px;border-radius:10px;background:#eef2ff;display:none;text-align:center}
+  #out .big{font-size:26px;font-weight:700;color:#1d3aa8} #out .rng{font-size:13px;color:#556;margin-top:4px}
+  #err{color:#c0392b;font-size:13px;margin-top:10px;display:none}
+  .hint{font-size:11px;color:#889;margin-top:4px}
+  .note{font-size:11px;color:#889;margin-top:16px;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>House Price Predictor</h1>
+  <p class="sub">Estimate a flat's price from city, location, bedrooms, area and furnishing.</p>
+
+  <label for="city">City</label>
+  <select id="city" onchange="onCity()">
+    <option>Delhi</option><option>Mumbai</option><option>Bangalore</option>
+  </select>
+
+  <label for="loc">Location</label>
+  <select id="loc"></select>
+
+  <label for="rooms">Number of rooms (bedrooms)</label>
+  <input id="rooms" type="number" min="1" max="5" step="1" value="2">
+
+  <label for="area">Area (square metres)</label>
+  <input id="area" type="number" min="30" max="220" step="any" value="100">
+
+  <div id="furnWrap">
+    <label for="furn">Furnishing</label>
+    <select id="furn">
+      <option>Unfurnished</option><option>Semi-furnished</option><option>Furnished</option>
+    </select>
+  </div>
+  <div class="hint" id="furnHint" style="display:none">Furnishing data exists only for Delhi, so it is not used for this city.</div>
+
+  <button onclick="predict()">Predict price</button>
+  <div id="err"></div>
+  <div id="out"><div class="big" id="price"></div><div class="rng" id="range"></div></div>
+
+  <p class="note">Model: log(price) = location baseline + b·log(area) + c·bedrooms + furnishing effect,
+  fitted in R on ~1,490 listings (test R² ≈ 0.94, typical error ≈ ±13%). A rough estimate, not a valuation.
+  Coefficients come from <code>model.json</code> produced by <code>house_price_prediction.R</code>.</p>
+</div>
+
+<script>
+// Coefficients from the fitted model (re-run house_price_prediction.R and paste model.json values to update)
+const M = {
+  log_area: 0.991582120565361, bedrooms: -0.0017627182311664843,
+  semi: 0.016519029622348053, furnished: 0.09195829632583306,
+  loc: {
+    "Andheri West":10.396234965969319,"Bandra West":10.780478112579523,"Chembur":10.183383942678732,
+    "Dwarka":9.201093207404343,"Electronic City":8.629801292107938,"HSR Layout":9.163562237746977,
+    "Indiranagar":9.477762267828616,"Janakpuri":9.441699854476568,"Kandivali East":9.91976298178494,
+    "Koramangala":9.527719746301452,"Lajpat Nagar":9.632584208784442,"Mayur Vihar":9.273810047728148,
+    "Navi Mumbai":9.687610812095063,"Powai":10.293792665689429,"Rohini":9.167302057943603,
+    "Saket":9.825799057250673,"Sarjapur Road":8.820557779196083,"Thane West":9.84721220376126,
+    "Vasant Kunj":9.985864002794969,"Whitefield":8.984958593059241,"Yelahanka":8.690520059840921
+  }
+};
+const CITY_LOCS = {
+  Delhi: ["Dwarka","Janakpuri","Lajpat Nagar","Mayur Vihar","Rohini","Saket","Vasant Kunj"],
+  Mumbai: ["Andheri West","Bandra West","Chembur","Kandivali East","Navi Mumbai","Powai","Thane West"],
+  Bangalore: ["Electronic City","HSR Layout","Indiranagar","Koramangala","Sarjapur Road","Whitefield","Yelahanka"]
+};
+const SQM_TO_SQFT = 10.7639;
+
+function onCity(){
+  const city = document.getElementById("city").value;
+  document.getElementById("loc").innerHTML = CITY_LOCS[city].map(l => `<option>${l}</option>`).join("");
+  const isDelhi = city === "Delhi";
+  document.getElementById("furnWrap").style.display = isDelhi ? "block" : "none";
+  document.getElementById("furnHint").style.display = isDelhi ? "none" : "block";
+}
+function fmt(v){
+  if (v >= 1e7) return "₹ " + (v/1e7).toFixed(2) + " crore";
+  return "₹ " + (v/1e5).toFixed(1) + " lakh";
+}
+function predict(){
+  const city = document.getElementById("city").value;
+  const loc = document.getElementById("loc").value;
+  const furn = document.getElementById("furn").value;
+  const rooms = parseFloat(document.getElementById("rooms").value);
+  const sqm = parseFloat(document.getElementById("area").value);
+  const err = document.getElementById("err"), out = document.getElementById("out");
+  err.style.display = out.style.display = "none";
+  if (!(rooms >= 1) || !(sqm > 0)) { err.textContent = "Enter a valid number of rooms and area."; err.style.display = "block"; return; }
+  let f = 0;
+  if (city === "Delhi") f = furn === "Furnished" ? M.furnished : furn === "Semi-furnished" ? M.semi : 0;
+  const lp = M.loc[loc] + M.log_area*Math.log(sqm*SQM_TO_SQFT) + M.bedrooms*rooms + f;
+  const p = Math.exp(lp);
+  document.getElementById("price").textContent = fmt(p);
+  document.getElementById("range").textContent = "Likely range: " + fmt(p*0.87) + " – " + fmt(p*1.13);
+  out.style.display = "block";
+}
+onCity();
+</script>
+</body>
+</html>

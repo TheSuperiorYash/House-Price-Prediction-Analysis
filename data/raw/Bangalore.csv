@@ -1,0 +1,501 @@
+price,total_sqft,size,bath,location
+277.0,2011,5 BHK,5,Koramangala
+71.84,1170,2 BHK,2,Sarjapur Road
+40.33,666,1 BHK,1,Electronic City
+94.76,667,1 BHK,1,Koramangala
+101.85,657,1 BHK,1,Koramangala
+78.04,1009,3 BHK,4,Sarjapur Road
+36.59,662,1 BHK,1,Yelahanka
+67.47,1371,3 BHK,3,Electronic City
+326.55,2151,5 BHK,4,Indiranagar
+114.28,2041,4 BHK,3,Yelahanka
+57.28,1081,2 BHK,2,Sarjapur Road
+156.69,2122,5 BHK,6,HSR Layout
+116.9,1363,3 BHK,3,Whitefield
+167.29,1344,3 BHK,4,Koramangala
+44.24,982,2 BHK,2,Electronic City
+240.32,1688,3 BHK,2,Koramangala
+180.97,1266,2 BHK,3,Koramangala
+82.77,1182,3 BHK,2,HSR Layout
+58.32,1183,3 BHK,2,Yelahanka
+72.69,1019,1 BHK,1,Whitefield
+37.03,778,1 BHK,1,Electronic City
+182.08,1353,3 BHK,4,Indiranagar
+96.96,1932,4 BHK,3,Electronic City
+65.75,554,1 BHK,1,Koramangala
+102.12,1174,2 BHK,2,HSR Layout
+117.5,1473,3 BHK,3,HSR Layout
+128.98,1072,2 BHK,3,Koramangala
+55.23,997,2 BHK,2,Sarjapur Road
+72.24,605,1 BHK,1,Indiranagar
+85.92,1451,3 BHK,3,Electronic City
+122.6,1389,3 BHK,3,Whitefield
+50.34,826,2 BHK,1,Sarjapur Road
+42.99,603,1 BHK,1,Sarjapur Road
+53.59,1062,2 BHK,2,Sarjapur Road
+168.69,1277,3 BHK,2,Koramangala
+203.28,1809,4 BHK,4,Indiranagar
+80.76,1064,2 BHK,2,Whitefield
+163.26,1418,3 BHK,3,Indiranagar
+76.34,1368,3 BHK,3,Electronic City
+59.12,1140,2 BHK,2,Yelahanka
+59.14,851,1 BHK,1,Electronic City
+150.22,1413,3 BHK,3,Indiranagar
+192.14,1885,4 BHK,3,Whitefield
+88.5,1195,2 BHK,3,Whitefield
+100.12,1480,3 BHK,3,Whitefield
+75.64,1745,4 BHK,4,Electronic City
+236.85,1725,4 BHK,4,Koramangala
+168.85,1399,3 BHK,2,Indiranagar
+121.2,986,2 BHK,1,Indiranagar
+96.46,1699,4 BHK,5,Yelahanka
+136.76,1011,2 BHK,2,Indiranagar
+58.5,1253,3 BHK,3,Sarjapur Road
+215.21,1505,3 BHK,3,Koramangala
+139.76,2082,5 BHK,4,Sarjapur Road
+143.04,1225,2 BHK,1,Koramangala
+106.44,1767,4 BHK,4,Sarjapur Road
+173.58,1476,3 BHK,4,Indiranagar
+126.65,956,2 BHK,3,Indiranagar
+113.56,1471,3 BHK,3,Whitefield
+86.05,674,1 BHK,2,Indiranagar
+80.73,1530,3 BHK,2,Yelahanka
+102.51,852,1 BHK,1,Indiranagar
+118.54,2155,5 BHK,5,Sarjapur Road
+81.37,1385,3 BHK,4,Sarjapur Road
+44.82,640,1 BHK,1,Whitefield
+131.94,1242,3 BHK,4,Indiranagar
+149.75,990,2 BHK,3,Koramangala
+157.67,1129,2 BHK,1,Indiranagar
+100.6,1600,3 BHK,2,Whitefield
+233.42,1584,3 BHK,4,Indiranagar
+198.92,1118,2 BHK,3,Koramangala
+99.43,1683,4 BHK,4,Sarjapur Road
+126.38,1430,3 BHK,2,Whitefield
+63.07,566,1 BHK,1,Indiranagar
+165.34,1210,2 BHK,2,Indiranagar
+60.26,1022,2 BHK,3,Yelahanka
+111.21,940,2 BHK,2,Koramangala
+112.11,1689 - 1781,4 BHK,4,Yelahanka
+276.94,1762,4 BHK,5,Indiranagar
+65.48,985,2 BHK,2,Sarjapur Road
+60.8,1521,3 BHK,4,Electronic City
+77.42,1203,2 BHK,2,Whitefield
+84.62,761,1 BHK,1,HSR Layout
+147.63,941,2 BHK,3,Koramangala
+66.89,1188,2 BHK,1,Yelahanka
+95.11,1956,4 BHK,5,Yelahanka
+67.26,1089,2 BHK,2,Whitefield
+93.02,1325,2 BHK,2,Sarjapur Road
+84.92,1648,4 BHK,5,Sarjapur Road
+66.38,1070,2 BHK,2,Whitefield
+69.38,1055,2 BHK,1,Whitefield
+94.52,1821,4 BHK,4,Electronic City
+99.77,2063,5 BHK,4,Electronic City
+58.62,1054,2 BHK,2,Electronic City
+72.97,1047,2 BHK,2,Whitefield
+181.61,1695,4 BHK,4,Indiranagar
+42.59,651,1 BHK,1,Sarjapur Road
+43.64,806,2 BHK,2,Electronic City
+223.07,1863,5 BHK,6,Whitefield
+93.75,1212,3 BHK,2,HSR Layout
+51.88,1114,2 BHK,3,Electronic City
+118.67,1790,4 BHK,5,Whitefield
+65.78,1345 - 1489,3 BHK,3,Electronic City
+111.5,1633,4 BHK,3,Yelahanka
+66.94,1142,2 BHK,3,Sarjapur Road
+84.18,772,1 BHK,2,HSR Layout
+41.53,669,1 BHK,2,Sarjapur Road
+93.25,784,2 BHK,3,Indiranagar
+37.08,775,1 BHK,1,Electronic City
+37.53,812,1 BHK,2,Electronic City
+96.16,1263,2 BHK,3,Sarjapur Road
+321.79,2220,5 BHK,5,Indiranagar
+92.06,1466,3 BHK,4,Electronic City
+84.13,1096,3 BHK,3,Whitefield
+106.84,1487,3 BHK,3,Whitefield
+103.13,1575,4 BHK,3,Sarjapur Road
+58.98,484,1 BHK,,Koramangala
+132.93,1119,2 BHK,3,Indiranagar
+318.17,2004,4 BHK,3,Koramangala
+64.27,1076,2 BHK,3,Yelahanka
+106.16,1467,3 BHK,3,Sarjapur Road
+91.4,1510,3 BHK,2,Whitefield
+166.86,1281,3 BHK,2,Koramangala
+128.43,1124,2 BHK,3,Indiranagar
+114.33,989,2 BHK,3,HSR Layout
+45.12,1062,2 BHK,2,Sarjapur Road
+83.48,1323,3 BHK,4,Whitefield
+94.47,1796,4 BHK,4,Electronic City
+95.5,1271,3 BHK,4,Sarjapur Road
+284.54,1855,4 BHK,5,Koramangala
+138.94,1225,2 BHK,1,Koramangala
+79.33,1876,4 BHK,4,Electronic City
+80.68,1376,3 BHK,2,Yelahanka
+139.26,1034,2 BHK,2,Indiranagar
+77.66,1406,3 BHK,4,Sarjapur Road
+84.23,1259,2 BHK,2,Whitefield
+146.73,1281,3 BHK,2,Indiranagar
+287.69,1821,4 BHK,4,Indiranagar
+80.47,1437,3 BHK,3,Electronic City
+73.2,1003,2 BHK,2,Whitefield
+188.04,1813,4 BHK,,Indiranagar
+223.27,2155,5 BHK,5,Koramangala
+72.53,929,2 BHK,2,Electronic City
+86.2,1040,2 BHK,3,Whitefield
+126.57,1533,3 BHK,4,HSR Layout
+39.79,660,1 BHK,2,HSR Layout
+105.66,1511,4 BHK,4,Yelahanka
+168.42,2179,5 BHK,5,HSR Layout
+82.83,1371,3 BHK,3,Electronic City
+121.07,1086,2 BHK,2,Indiranagar
+82.63,1477,3 BHK,2,Yelahanka
+150.7,1108,2 BHK,2,Indiranagar
+103.95,2046 - 2213,5 BHK,5,Yelahanka
+109.17,1079,2 BHK,1,HSR Layout
+154.31,1780,4 BHK,3,Whitefield
+63.79,1033,2 BHK,2,Sarjapur Road
+75.87,1189,2 BHK,1,Sarjapur Road
+69.0,686,1 BHK,1,Indiranagar
+85.1,1088,2 BHK,2,Sarjapur Road
+101.06,1469,3 BHK,2,Whitefield
+149.3,1436,3 BHK,3,Indiranagar
+63.53,612,1 BHK,2,Koramangala
+71.03,1226,3 BHK,3,Sarjapur Road
+53.68,771,2 BHK,1,Electronic City
+111.65,1413,3 BHK,4,Whitefield
+111.96,1097,2 BHK,3,Whitefield
+161.48,1288,3 BHK,4,Koramangala
+155.38,1316,2 BHK,2,HSR Layout
+232.93,1437,3 BHK,3,Koramangala
+77.53,790,1 BHK,1,Koramangala
+46.97,904,2 BHK,2,Electronic City
+55.85,1072,2 BHK,3,Yelahanka
+127.19,1162,2 BHK,3,Indiranagar
+92.14,1436,3 BHK,4,Yelahanka
+95.54,2108,5 BHK,4,Yelahanka
+116.53,1439,3 BHK,4,HSR Layout
+187.36,1343,3 BHK,3,Koramangala
+185.95,1831,4 BHK,4,Indiranagar
+137.43,1762,4 BHK,5,HSR Layout
+38.75,715,1 BHK,1,Yelahanka
+89.91,1714,4 BHK,3,Yelahanka
+71.87,1406,3 BHK,3,Sarjapur Road
+113.58,1015,2 BHK,2,Koramangala
+102.4,1388,4 BHK,5,Whitefield
+25.59,628,1 BHK,1,Electronic City
+348.24,2145,5 BHK,5,Indiranagar
+78.25,1463,4 BHK,4,Electronic City
+81.53,1495 - 1602,3 BHK,3,Electronic City
+72.91,1903,4 BHK,4,Electronic City
+73.58,1549,3 BHK,3,Yelahanka
+31.12,663,1 BHK,1,Electronic City
+115.27,827,1 BHK,1,Koramangala
+200.34,1582,3 BHK,3,Koramangala
+54.64,996,2 BHK,3,Electronic City
+72.31,1259,2 BHK,2,Yelahanka
+103.49,906,2 BHK,2,Koramangala
+44.5,1016,2 BHK,3,Yelahanka
+104.39,1495,3 BHK,3,HSR Layout
+84.02,1074,2 BHK,3,Whitefield
+92.82,1035,2 BHK,2,Indiranagar
+98.44,1062,2 BHK,1,Whitefield
+55.6,906,2 BHK,1,Sarjapur Road
+85.11,689,1 BHK,1,Koramangala
+78.97,1221,3 BHK,3,Electronic City
+52.56,1113,2 BHK,1,Yelahanka
+131.84,1778,4 BHK,5,HSR Layout
+133.87,2198,5 BHK,5,Sarjapur Road
+53.04,492,1 BHK,1,Koramangala
+184.91,1442,3 BHK,3,Koramangala
+143.24,1181,2 BHK,3,Koramangala
+55.44,687,1 BHK,2,Whitefield
+235.06,1809 - 2049,4 BHK,4,Indiranagar
+112.16,1952,5 BHK,5,Electronic City
+66.77,1234,2 BHK,2,Electronic City
+194.79,1884,4 BHK,4,HSR Layout
+127.92,2262,5 BHK,5,Yelahanka
+54.72,998,2 BHK,2,Yelahanka
+181.43,1599,4 BHK,4,Indiranagar
+196.91,2170,5 BHK,5,Whitefield
+42.29,518,1 BHK,1,Whitefield
+51.68,1030,2 BHK,2,Electronic City
+156.88,1378,3 BHK,3,Indiranagar
+96.63,1165,2 BHK,2,Whitefield
+85.44,1237,2 BHK,2,Whitefield
+104.19,777,1 BHK,2,Indiranagar
+73.72,1228,2 BHK,2,Sarjapur Road
+54.09,885,1 BHK,1,Whitefield
+91.45,1149,2 BHK,2,Sarjapur Road
+105.92,1621,3 BHK,3,Whitefield
+150.65,1501,3 BHK,3,HSR Layout
+114.12,1721,3 BHK,2,Whitefield
+214.54,1266,3 BHK,3,Indiranagar
+76.75,1312,2 BHK,1,Electronic City
+65.57,1529,3 BHK,3,Electronic City
+64.32,969,2 BHK,2,Whitefield
+62.3,1161,2 BHK,1,Yelahanka
+77.78,654,1 BHK,1,HSR Layout
+81.72,905,2 BHK,2,HSR Layout
+44.21,529,1 BHK,1,Sarjapur Road
+58.61,804,1 BHK,1,HSR Layout
+131.96,1404,3 BHK,4,HSR Layout
+196.52,1850,4 BHK,4,HSR Layout
+52.03,948,2 BHK,2,Yelahanka
+76.4,813,1 BHK,1,HSR Layout
+58.91,1263,2 BHK,2,Electronic City
+187.3,1999,4 BHK,4,Whitefield
+49.56,1156,2 BHK,1,Electronic City
+50.1,793,1 BHK,1,Sarjapur Road
+121.88,1128,2 BHK,2,Koramangala
+127.16,1422,3 BHK,3,Whitefield
+125.03,1734,4 BHK,4,Sarjapur Road
+108.76,1950,4 BHK,3,Sarjapur Road
+147.34,1578,3 BHK,4,HSR Layout
+64.92,830,2 BHK,3,HSR Layout
+70.78,919,2 BHK,2,Electronic City
+74.07,1502,3 BHK,2,Electronic City
+72.46,924,2 BHK,3,Whitefield
+56.6,1080,2 BHK,1,Yelahanka
+48.97,1120,2 BHK,2,Electronic City
+105.91,730,1 BHK,1,Indiranagar
+35.59,691,1 BHK,1,Electronic City
+63.34,1008,2 BHK,1,Whitefield
+71.39,1731,4 BHK,5,Electronic City
+146.5,1008,2 BHK,3,Koramangala
+39.95,633,1 BHK,1,Yelahanka
+182.46,1473,3 BHK,3,Indiranagar
+145.46,1064,2 BHK,1,Indiranagar
+29.97,527,1 BHK,1,Yelahanka
+62.48,1101,2 BHK,2,Electronic City
+112.89,964,2 BHK,1,Koramangala
+159.53,1550,3 BHK,3,HSR Layout
+55.42,1311,3 BHK,3,Electronic City
+220.34,1949,5 BHK,5,Indiranagar
+218.46,1672,4 BHK,3,Indiranagar
+96.81,995,2 BHK,2,Koramangala
+146.83,1079,2 BHK,1,Koramangala
+59.85,940,2 BHK,3,Electronic City
+198.07,1471,3 BHK,2,Indiranagar
+74.63,1306,3 BHK,3,Sarjapur Road
+71.62,1489,3 BHK,4,Electronic City
+73.49,776,1 BHK,1,HSR Layout
+54.58,520,1 BHK,1,Indiranagar
+180.05,1686,4 BHK,3,Indiranagar
+152.62,2010,4 BHK,4,Whitefield
+60.91,1101,2 BHK,2,Yelahanka
+141.57,946,2 BHK,1,Koramangala
+142.43,1030,2 BHK,2,Koramangala
+48.97,939,1 BHK,1,Yelahanka
+152.42,1564,3 BHK,2,HSR Layout
+123.25,1132,2 BHK,1,Koramangala
+180.46,1765,4 BHK,5,Indiranagar
+36.73,778,1 BHK,1,Yelahanka
+63.97,1105,2 BHK,2,Yelahanka
+88.14,1162,2 BHK,2,Electronic City
+52.44,939,2 BHK,3,Electronic City
+197.72,1982,5 BHK,5,Indiranagar
+89.05,1190,2 BHK,2,Sarjapur Road
+52.21,821,1 BHK,1,Yelahanka
+125.02,1320,3 BHK,4,HSR Layout
+110.5,861,1 BHK,2,Koramangala
+62.41,1094,2 BHK,2,Sarjapur Road
+64.84,941,1 BHK,1,Sarjapur Road
+66.44,1054,2 BHK,1,Yelahanka
+79.38,1357,3 BHK,3,Sarjapur Road
+81.34,1400,3 BHK,2,Sarjapur Road
+40.15,1070,2 BHK,2,Electronic City
+133.29,1041,2 BHK,3,Koramangala
+125.09,1461 - 1711,3 BHK,2,Whitefield
+37.12,598,1 BHK,1,Sarjapur Road
+77.48,987,2 BHK,2,Whitefield
+127.25,1311,2 BHK,2,HSR Layout
+140.71,1223,2 BHK,3,Koramangala
+43.12,753,1 BHK,2,Sarjapur Road
+222.39,1722,3 BHK,3,Indiranagar
+40.94,599,1 BHK,1,Whitefield
+71.78,959,2 BHK,2,Whitefield
+41.13,626,1 BHK,2,Yelahanka
+61.14,863,2 BHK,3,Yelahanka
+106.17,1707,4 BHK,4,Sarjapur Road
+86.52,1072,2 BHK,1,Whitefield
+124.52,1556,3 BHK,4,HSR Layout
+287.21,1938,4 BHK,4,Indiranagar
+145.98,1987,5 BHK,6,HSR Layout
+259.53,2218,5 BHK,5,Indiranagar
+97.73,803 - 930,1 BHK,1,Indiranagar
+34.25,685,1 BHK,2,Yelahanka
+61.26,860,2 BHK,2,Electronic City
+46.76,851,2 BHK,3,Electronic City
+62.98,1467,3 BHK,3,Electronic City
+95.85,1451 - 1606,3 BHK,4,Electronic City
+217.83,2087,5 BHK,6,Indiranagar
+101.37,1585,4 BHK,4,Whitefield
+113.48,996,2 BHK,1,Indiranagar
+65.36,958,2 BHK,2,Sarjapur Road
+243.68,2028,4 BHK,4,Koramangala
+219.4,1320,3 BHK,3,Koramangala
+196.34,1207,2 BHK,2,Koramangala
+121.58,1574,4 BHK,4,HSR Layout
+55.92,958,2 BHK,2,Electronic City
+51.98,995,2 BHK,,Electronic City
+100.51,1751,4 BHK,3,Electronic City
+92.07,1182,3 BHK,3,Whitefield
+53.71,370,1 BHK,1,Koramangala
+76.62,1306,3 BHK,3,Yelahanka
+199.24,1473,3 BHK,3,Koramangala
+51.86,1080,2 BHK,1,Electronic City
+80.5,1349,3 BHK,4,Whitefield
+129.02,1954,5 BHK,5,Sarjapur Road
+251.1,1846,4 BHK,4,Koramangala
+51.53,664,1 BHK,1,HSR Layout
+75.41,1387,3 BHK,3,Electronic City
+127.91,1539,3 BHK,3,Whitefield
+193.74,1528,3 BHK,,Indiranagar
+71.89,1395,3 BHK,3,Electronic City
+155.68,946,2 BHK,3,Koramangala
+65.72,722,1 BHK,2,HSR Layout
+121.94,1703,4 BHK,4,Sarjapur Road
+211.77,1526,3 BHK,4,Koramangala
+95.37,955,2 BHK,2,Whitefield
+52.81,1204,2 BHK,2,Yelahanka
+96.81,1985,4 BHK,4,Yelahanka
+86.47,1897,5 BHK,4,Electronic City
+88.87,879,2 BHK,2,Indiranagar
+183.95,1093,2 BHK,1,Koramangala
+68.43,941,2 BHK,3,Yelahanka
+133.63,1416,3 BHK,2,HSR Layout
+69.42,1578,3 BHK,4,Yelahanka
+147.37,1267,3 BHK,2,Indiranagar
+69.76,1043,2 BHK,3,Whitefield
+81.84,1050,2 BHK,,Whitefield
+48.78,881 - 1117,2 BHK,1,Electronic City
+129.55,1545,3 BHK,2,HSR Layout
+62.51,1220,3 BHK,3,Electronic City
+69.17,823,1 BHK,2,HSR Layout
+66.33,1228,3 BHK,4,Yelahanka
+86.79,1269,3 BHK,3,Whitefield
+136.66,904,2 BHK,2,Indiranagar
+78.23,1289,2 BHK,3,Electronic City
+29.25,607,1 BHK,2,Electronic City
+56.84,983,2 BHK,3,Electronic City
+136.02,1117,2 BHK,2,Koramangala
+153.58,1182,2 BHK,3,Koramangala
+118.85,1210,2 BHK,1,HSR Layout
+93.95,1439,3 BHK,3,HSR Layout
+111.82,1398,3 BHK,4,Whitefield
+58.89,1351,3 BHK,2,Electronic City
+110.17,1013,2 BHK,3,Indiranagar
+74.51,700,1 BHK,2,Koramangala
+218.12,2065,5 BHK,4,Koramangala
+87.65,1477,3 BHK,4,Yelahanka
+53.67,947,2 BHK,2,Electronic City
+58.45,1011,2 BHK,3,Electronic City
+42.9,354,1 BHK,1,Indiranagar
+147.23,1429,3 BHK,4,Koramangala
+91.09,1286,3 BHK,2,Sarjapur Road
+92.08,1001,2 BHK,2,HSR Layout
+68.12,1084,2 BHK,3,Yelahanka
+67.5,1207,3 BHK,3,Sarjapur Road
+54.42,1139 - 1343,2 BHK,3,Electronic City
+65.2,941,2 BHK,2,Whitefield
+113.34,1149,2 BHK,3,HSR Layout
+34.88,635,1 BHK,1,Yelahanka
+85.58,1484,3 BHK,2,Electronic City
+79.15,1196,2 BHK,2,Sarjapur Road
+45.62,863 - 1083,2 BHK,2,Electronic City
+219.35,1433,3 BHK,4,Indiranagar
+71.65,615,1 BHK,1,Indiranagar
+184.56,1335,3 BHK,2,Koramangala
+44.99,508,1 BHK,1,Sarjapur Road
+113.12,1073,2 BHK,3,HSR Layout
+196.91,1380,3 BHK,3,Indiranagar
+56.9,587,1 BHK,1,HSR Layout
+103.27,1013,2 BHK,3,Koramangala
+35.4,825,1 BHK,1,Yelahanka
+130.03,957,2 BHK,2,Indiranagar
+61.07,1087,2 BHK,2,Yelahanka
+109.81,1389,3 BHK,4,HSR Layout
+42.59,650,2 BHK,2,Yelahanka
+63.38,976,2 BHK,3,Whitefield
+58.28,1038,2 BHK,2,Electronic City
+54.97,894,2 BHK,1,Sarjapur Road
+78.74,1401,3 BHK,3,Yelahanka
+133.77,1622,3 BHK,2,HSR Layout
+138.93,1171,3 BHK,3,Indiranagar
+187.08,1350,3 BHK,3,Koramangala
+97.76,1033,2 BHK,3,HSR Layout
+53.8,923,2 BHK,,Yelahanka
+57.06,749,1 BHK,2,Sarjapur Road
+88.4,1256,3 BHK,4,Whitefield
+62.97,1310,3 BHK,3,Yelahanka
+119.62,943,2 BHK,2,Koramangala
+149.0,2078,5 BHK,6,HSR Layout
+152.46,1166,2 BHK,2,Indiranagar
+73.89,1341,3 BHK,3,Sarjapur Road
+165.96,1337,3 BHK,3,Indiranagar
+244.08,2070,5 BHK,6,Koramangala
+48.97,1027,2 BHK,2,Electronic City
+84.11,1679,3 BHK,4,Electronic City
+120.46,1140,3 BHK,3,Koramangala
+99.91,1229,2 BHK,2,Whitefield
+145.21,1426,3 BHK,4,Sarjapur Road
+270.39,1829,4 BHK,5,Koramangala
+259.74,2064,5 BHK,4,Koramangala
+187.34,1028,2 BHK,3,Indiranagar
+152.8,1618,4 BHK,3,HSR Layout
+128.81,966,2 BHK,2,Koramangala
+98.96,1375,3 BHK,,Sarjapur Road
+56.39,949,2 BHK,3,Electronic City
+127.05,1050,2 BHK,1,Koramangala
+33.39,674,1 BHK,1,Yelahanka
+57.02,1028,2 BHK,1,Yelahanka
+87.36,1089,2 BHK,1,Yelahanka
+104.83,1028,2 BHK,2,Koramangala
+76.84,1180,2 BHK,3,Whitefield
+71.95,1156,2 BHK,2,Electronic City
+110.29,1406,3 BHK,3,Sarjapur Road
+71.95,1111,2 BHK,1,Whitefield
+85.69,783,1 BHK,1,Indiranagar
+186.0,2129,5 BHK,5,Whitefield
+192.67,2018,4 BHK,5,Whitefield
+63.25,936,2 BHK,2,Sarjapur Road
+108.01,1090,2 BHK,1,Indiranagar
+204.65,1400,3 BHK,3,Indiranagar
+78.24,945,2 BHK,1,HSR Layout
+107.35,2192,5 BHK,5,Sarjapur Road
+142.74,1467,3 BHK,4,HSR Layout
+40.48,634,1 BHK,2,Sarjapur Road
+84.35,1392,3 BHK,3,Electronic City
+49.37,982,2 BHK,,Electronic City
+108.22,1042,2 BHK,2,HSR Layout
+68.91,1072,2 BHK,3,Whitefield
+143.33,1295,3 BHK,3,Indiranagar
+131.57,1339,2 BHK,3,HSR Layout
+92.12,1528,3 BHK,2,Electronic City
+83.27,759,2 BHK,1,HSR Layout
+39.86,625,1 BHK,1,Sarjapur Road
+45.29,494,1 BHK,1,Indiranagar
+216.17,1192,2 BHK,3,Koramangala
+211.26,1136,2 BHK,2,Koramangala
+150.34,1337,3 BHK,4,Koramangala
+82.23,909,1 BHK,1,HSR Layout
+104.75,1095,2 BHK,3,HSR Layout
+52.39,1044,2 BHK,2,Electronic City
+147.23,1575,4 BHK,5,Koramangala
+171.05,1198,2 BHK,1,Indiranagar
+85.68,1424,3 BHK,3,Sarjapur Road
+245.66,2063,4 BHK,4,HSR Layout
+42.93,633,1 BHK,1,Sarjapur Road
+101.33,1538,3 BHK,2,Sarjapur Road
+132.66,2294,5 BHK,5,Electronic City
+132.79,1791,4 BHK,,Yelahanka
+68.09,1324,2 BHK,3,Electronic City
+82.62,966,2 BHK,2,Whitefield
+76.72,1223,2 BHK,1,Whitefield
+131.49,1374 - 1515,2 BHK,2,HSR Layout
+65.83,993,2 BHK,2,Whitefield
+149.04,1362,3 BHK,3,Koramangala
+82.83,1328,3 BHK,2,Sarjapur Road
+130.96,1190,2 BHK,3,Indiranagar
+127.94,2240,5 BHK,6,Sarjapur Road

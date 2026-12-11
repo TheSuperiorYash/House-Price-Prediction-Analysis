@@ -1,0 +1,16 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Generated analysis results
+/data/houses_clean.csv
+/outputs/
+/figure/
+/House_Price_Analysis.html
+/data/raw/plots/
+/data/raw/model.json
+*.Rout
+
+.DS_Store
+Thumbs.db
