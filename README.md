@@ -180,13 +180,19 @@ The project also includes a user-facing **House Price Predictor** interface. Use
 
 Example inputs: **Delhi · Dwarka · 2 bedrooms · 100 m² · Unfurnished**.
 
-![House Price Predictor showing a Delhi estimate of ₹1.00 crore](assets/predictor_delhi.png)
-
 ### Mumbai example
 
 Example inputs: **Mumbai · Chembur · 4 bedrooms · 200 m²**. The interface indicates that furnishing data is available only for Delhi and is therefore not used for this Mumbai estimate.
 
-![House Price Predictor showing a Mumbai estimate of ₹5.30 crore](assets/predictor_mumbai.png)
+### Bangalore example
+
+Example inputs: **Bangalore · Indiranagar · 7 bedrooms · 900 m²**. Furnishing data is only available for Delhi and is not used for this estimate.
+
+Displayed estimate: **₹11.57 crore**, with a likely range of **₹10.07–₹13.08 crore**.
+
+![House Price Predictor showing the Bangalore estimate](assets/predictor_bangalore.png)
+
+![Second capture of the same Bangalore predictor output](assets/predictor_bangalore_2.png)
 
 > **About the displayed estimates:** These are example outputs shown by the predictor interface, not guaranteed property valuations. The interface describes its prediction model as a log-price model using location, log(area), bedrooms, and a furnishing effect, fitted in R on approximately 1,490 listings. Its displayed test R² and typical error are specific to that predictor model; they should not be confused with the separate regression-model comparison results reported below.
 
@@ -240,8 +246,8 @@ House-Price-Prediction-Analysis/
 │   └── *.png
 ├── assets/
 │   ├── workflow.png
-│   ├── predictor_delhi.png
-│   ├── predictor_mumbai.png
+│   ├── predictor_bangalore.png
+│   ├── predictor_bangalore_2.png
 │   └── analysis charts (*.png)
 ├── house_price_analysis.R
 ├── house_price_prediction.R  # if included in this repository
